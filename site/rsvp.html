@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="sk" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potvrdenie účasti — Miška &amp; Kubo</title>
+<meta name="description" content="Potvrďte nám účasť na svadbe Miška a Kubo, 10. 9. 2027.">
+<meta name="theme-color" content="#96572D">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='16' text-anchor='middle' font-size='26' fill='%2396572D'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+
+<link rel="preload" href="fonts/greatvibes-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sekcie.css">
+<link rel="stylesheet" href="css/formular.css">
+<link rel="stylesheet" href="css/brana.css">
+
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<!-- Bez JavaScriptu sa heslo nedá overiť — v tom prípade ukážeme len bránu
+     s vysvetlením a obsah stránky zostane skrytý. -->
+<noscript><style>
+  .brana { display: flex !important; }
+  body > *:not(.brana) { visibility: hidden !important; }
+  .brana__forma { display: none; }
+  .brana__nojs  { display: block; }
+</style></noscript>
+
+<!-- Nastavenie a brána sa načítavajú už tu v hlavičke, aby stránka pri
+     zamknutí ani na okamih neprebliskla. Ostatné skripty sú na konci tela. -->
+<script src="js/config.js"></script>
+<script src="js/brana.js"></script>
+</head>
+
+<body class="strana-rsvp">
+
+<!-- ==========================================================
+     BRÁNA — rovnaká ako na hlavnej stránke, nech sa sem nedá
+     vojsť zadnými dvierkami. Heslo meníte v js/config.js (sekcia 0).
+     ========================================================== -->
+<div class="brana" id="brana" role="dialog" aria-modal="true" aria-labelledby="branaTitul">
+  <div class="brana__obsah">
+    <p class="nadtitul brana__nadtitul">10 · 09 · 2027</p>
+    <h1 class="brana__titul script" id="branaTitul">Miška &amp; Kubo</h1>
+
+    <div class="brana__ozdoba" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" width="13" height="13" focusable="false"><path fill="currentColor" d="M12 21s-7.5-4.7-9.3-9.2C1.2 8.3 3.2 5 6.4 5 8.3 5 9.9 6 12 8.3 14.1 6 15.7 5 17.6 5c3.2 0 5.2 3.3 3.7 6.8C19.5 16.3 12 21 12 21z"/></svg>
+      <span></span>
+    </div>
+
+    <p class="brana__text">Táto stránka je len pre našich hostí.<br>Vstúpite na ňu heslom.</p>
+
+    <form class="brana__forma" id="branaForma" novalidate>
+      <label class="brana__label" for="branaHeslo">Heslo</label>
+      <input class="brana__vstup" id="branaHeslo" name="heslo" type="text"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             aria-describedby="branaPomocka">
+      <p class="brana__chyba" id="branaChyba" role="alert" hidden></p>
+      <button class="btn brana__btn" type="submit"><span>Vstúpiť</span></button>
+      <p class="brana__pomocka" id="branaPomocka"></p>
+    </form>
+
+    <p class="brana__nojs">
+      Na vstup je potrebný zapnutý JavaScript. Zapnite ho, prosím,
+      v nastaveniach prehliadača a stránku načítajte znova.
+    </p>
+  </div>
+</div>
+
+<!-- ==========================================================
+     NAVIGÁCIA (rovnaká ako na hlavnej stránke; odkazy mieria na index.html)
+     ========================================================== -->
+<nav class="nav nav--prilepena" id="nav">
+  <a class="nav__monogram" href="index.html#hero" aria-label="Miška a Kubo — na hlavnú stránku">M &amp; K</a>
+
+  <ul class="nav__odkazy" id="navOdkazy">
+    <li><a class="nav__odkaz" href="index.html#kedy-a-kde">Kedy a kde</a></li>
+    <li><a class="nav__odkaz" href="index.html#doprava">Doprava</a></li>
+    <li><a class="nav__odkaz" href="index.html#dobre-vediet">Dobré vedieť</a></li>
+    <li><a class="nav__odkaz" href="index.html#harmonogram">Harmonogram</a></li>
+    <li><a class="nav__odkaz" href="index.html#kontakt">Kontakt</a></li>
+    <!-- CTA len pre otvorené mobilné menu; desktop má samostatné tlačidlo nižšie -->
+    <li class="nav__cta"><a class="nav__rsvp nav__rsvp--vmenu" href="index.html">Späť na stránku</a></li>
+  </ul>
+
+  <a class="nav__rsvp" href="index.html">Späť na stránku</a>
+
+  <button class="nav__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navOdkazy">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="rsvp">
+  <div class="obal obal--uzky">
+
+    <!-- ====================================================
+         ÚVOD
+         ==================================================== -->
+    <header class="rsvp__hlavicka">
+      <p class="nadtitul">Miška &amp; Kubo · 10. 9. 2027</p>
+      <h1 class="rsvp__titul script">Potvrdenie účasti</h1>
+
+      <p class="rsvp__perex">
+        Do jedného formulára môžete zapísať <strong>všetkých, za ktorých odpovedáte</strong> —
+        celý pár aj celú rodinu. Nemusí ho teda vypĺňať každý zvlášť.
+      </p>
+
+      <!-- Dátum sa dopĺňa z config.js (rsvpDoKedy) — mení sa na jednom mieste. -->
+      <p class="rsvp__termin">
+        Prosíme, vyplňte nám ho do <strong id="doKedy">10. augusta 2027</strong>.
+      </p>
+    </header>
+
+    <!-- Ukáže sa samo, kým v config.js chýba rsvpEndpoint. Po napojení
+         tabuľky zmizne — netreba nič mazať. -->
+    <p class="skusobny" id="skusobny" hidden>
+      <strong>Skúšobný režim.</strong> Formulár zatiaľ nie je napojený na tabuľku,
+      takže sa <strong>nič neodošle ani neuloží</strong> — po odoslaní iba uvidíte,
+      aké údaje by odišli. Napojenie sa robí v súbore <code>js/config.js</code>.
+    </p>
+
+    <!-- ====================================================
+         FORMULÁR
+         ==================================================== -->
+    <form class="formular" id="formular" novalidate>
+
+      <!-- ---------- OSOBY ---------- -->
+      <section class="blok">
+        <h2 class="blok__titul">Kto príde</h2>
+
+        <div id="osoby"></div>
+
+        <button type="button" class="pridat" id="pridatOsobu">
+          <span class="pridat__znak" aria-hidden="true">+</span>
+          Pridať ďalšiu osobu
+        </button>
+      </section>
+
+      <!-- ---------- DETI ----------
+           Celá sekcia sa ukáže až vtedy, keď aspoň jeden hosť vyššie
+           potvrdí, že príde aj na hostinu. Na obrade sa deti nijako
+           nezabezpečujú, takže vtedy sa na ne nepýtame. -->
+      <div class="skryvatelne" data-deti-sekcia data-skryte="true">
+        <div class="skryvatelne__vnutro"><div>
+      <section class="blok">
+        <h2 class="blok__titul">Deti</h2>
+
+        <div class="pole">
+          <span class="pole__popis" id="deti-popis">Prídete aj s deťmi?&nbsp;<span class="povinne" aria-hidden="true">*</span></span>
+          <div class="volby volby--vedla" role="radiogroup" aria-labelledby="deti-popis" aria-describedby="deti-chyba">
+            <label class="volba">
+              <input type="radio" name="sDetmi" value="Áno">
+              <span class="volba__bod" aria-hidden="true"></span>
+              <span class="volba__text"><span class="volba__nazov">Áno</span></span>
+            </label>
+            <label class="volba">
+              <input type="radio" name="sDetmi" value="Nie">
+              <span class="volba__bod" aria-hidden="true"></span>
+              <span class="volba__text"><span class="volba__nazov">Nie</span></span>
+            </label>
+          </div>
+          <p class="chyba" id="deti-chyba" hidden></p>
+        </div>
+
+        <!-- Bloky detí vkladá formular.js; ukážu sa až po odpovedi „Áno“ -->
+        <div class="detaily" data-deti-detaily>
+          <div class="detaily__vnutro"><div>
+            <div id="deti"></div>
+
+            <button type="button" class="pridat" id="pridatDieta">
+              <span class="pridat__znak" aria-hidden="true">+</span>
+              Pridať ďalšie dieťa
+            </button>
+          </div></div>
+        </div>
+      </section>
+        </div></div>
+      </div>
+
+      <!-- ---------- ODKAZ ---------- -->
+      <section class="blok">
+        <h2 class="blok__titul">Chcete nám ešte niečo odkázať?</h2>
+        <p class="blok__popis">
+          Ak máte akúkoľvek otázku, na ktorú ste na stránke nenašli odpoveď, napíšte nám ju sem —
+          alebo nám pokojne zavolajte, kontakt na nás máte.
+        </p>
+
+        <div class="pole">
+          <label class="pole__popis" for="odkaz">Odkaz alebo otázka&nbsp;<span class="volitelne">nepovinné</span></label>
+          <textarea class="pole__vstup" id="odkaz" name="odkaz" rows="4"></textarea>
+        </div>
+      </section>
+
+      <!-- ---------- ODOSLANIE ---------- -->
+      <div class="odoslanie">
+        <p class="chyba chyba--velka" id="chybaFormular" hidden role="alert"></p>
+
+        <button type="submit" class="btn" id="odoslat">
+          <span>Odoslať potvrdenie</span>
+        </button>
+
+        <p class="odoslanie__pozn">Po odoslaní Vám ukážeme potvrdenie. Ak sa pomýlite, pokojne formulár vyplňte znova.</p>
+      </div>
+
+    </form>
+
+    <!-- ====================================================
+         PO ODOSLANÍ
+         ==================================================== -->
+    <div class="hotovo" id="hotovo" hidden>
+      <div class="hotovo__znak" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><circle class="hotovo__kruh" cx="26" cy="26" r="24"/><path class="hotovo__fajka" d="M15 27l8 8 15-17"/></svg>
+      </div>
+
+      <h2 class="hotovo__titul script">Ďakujeme!</h2>
+      <p class="hotovo__text" id="hotovoText">Vaše potvrdenie sme dostali. Veľmi sa na Vás tešíme.</p>
+
+      <div class="zhrnutie" id="zhrnutie" hidden></div>
+
+      <p>
+        <a class="btn btn--obrys" href="index.html"><span>Späť na stránku</span></a>
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="pata">
+  <div class="obal">
+    <p class="pata__monogram">Miška &amp; Kubo</p>
+    <p class="pata__datum">10 · 09 · 2027</p>
+    <p class="pata__pozn">
+      Tešíme sa na Vás.
+      <svg class="srdce srdce--pata" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21S1.5 13.7 1.5 7.2A5.7 5.7 0 0 1 12 4.1 5.7 5.7 0 0 1 22.5 7.2C22.5 13.7 12 21 12 21Z"/></svg>
+    </p>
+
+    <!-- Podpis autora — len v ukážkovej verzii; v ostrej ho zmažte. -->
+    <p class="pata__autor">
+      Ukážkový projekt · návrh a vývoj
+      <a href="https://fuxastudio.cz" target="_blank" rel="noopener">FuxaStudio</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Mobilné menu v navigácii (na tejto stránke nebeží main.js) -->
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var hamburger = document.getElementById('hamburger');
+  var odkazy = document.getElementById('navOdkazy');
+  if (!nav || !hamburger || !odkazy) return;
+
+  function zavriMenu() {
+    odkazy.removeAttribute('data-otvorene');
+    nav.removeAttribute('data-menu');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', function () {
+    if (odkazy.getAttribute('data-otvorene') === 'true') {
+      zavriMenu();
+    } else {
+      odkazy.setAttribute('data-otvorene', 'true');
+      nav.setAttribute('data-menu', 'true');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+
+  odkazy.addEventListener('click', function (e) {
+    if (e.target.closest('a')) zavriMenu();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') zavriMenu();
+  });
+})();
+</script>
+
+<!-- js/config.js je načítané už v hlavičke (kvôli bráne). -->
+<script src="js/formular.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1143 @@
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  /* Pomalý ken-burns — sála akoby dýchala */
+  animation: dychanie 26s ease-in-out infinite alternate;
+}
+
+@keyframes dychanie {
+  from { transform: scale(1.03); }
+  to   { transform: scale(1.11); }
+}
+
+/* Teplý závoj — zjednotí fotku s papierovou paletou a spraví text čitateľným.
+   Spodok je zámerne najtmavší: v tej výške fotky je nápis „Mr & Mrs“,
+   ktorý by inak presvital cez tagline. */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(115% 80% at 50% 42%, rgba(43, 22, 10, .3) 0%, rgba(43, 22, 10, .66) 62%, rgba(43, 22, 10, .84) 100%),
+    linear-gradient(to bottom,
+      rgba(91, 46, 17, .5) 0%,
+      rgba(43, 22, 10, .34) 38%,
+      rgba(43, 22, 10, .72) 74%,
+      rgba(43, 22, 10, .88) 100%);
+}
+
+.hero__obsah {
+  position: relative;
+  z-index: 2;
+  padding: 7rem 1.5rem 9rem;
+  color: var(--papier);
+}
+
+.hero__nadtitul {
+  font-size: .72rem;
+  letter-spacing: .46em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 235, .82);
+  margin: 0 0 1.75rem;
+  text-indent: .46em; /* vykompenzuje tracking posledného písmena */
+}
+
+.hero__mena {
+  font-family: var(--f-script);
+  font-size: clamp(3.4rem, 1.2rem + 9vw, 7.8rem);
+  line-height: 1.02;
+  margin: 0;
+  color: var(--papier);
+  text-shadow: 0 6px 40px rgba(43, 22, 10, .5);
+  padding-top: .1em;
+}
+
+.hero__amp {
+  display: block;
+  font-size: .52em;
+  color: var(--tehla);
+  margin-block: -.12em;
+}
+
+.hero__berieme {
+  font-family: var(--f-nadpis);
+  font-size: clamp(1.05rem, .9rem + .7vw, 1.5rem);
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  margin: 2rem 0 1.4rem;
+  text-indent: .38em;
+  color: rgba(245, 241, 235, .95);
+}
+
+.hero__datum {
+  font-family: var(--f-nadpis);
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.35rem);
+  letter-spacing: .2em;
+  margin: 0;
+  color: var(--papier);
+  text-indent: .2em;
+}
+
+/* Tagline priamo z oznámenia */
+.hero__tagline {
+  font-family: var(--f-nadpis);
+  font-style: italic;
+  font-size: clamp(1rem, .92rem + .45vw, 1.3rem);
+  color: #E3C4AE;
+  max-width: 30ch;
+  margin: 2.4rem auto 0;
+  line-height: 1.6;
+  text-shadow: 0 2px 18px rgba(43, 22, 10, .9), 0 1px 3px rgba(43, 22, 10, .7);
+}
+
+/* Zvlnený spodný okraj — podpisový ťah referencie */
+.hero__vlna {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -1px;
+  z-index: 3;
+  width: calc(100% + 4px);
+  height: clamp(48px, 7vw, 110px);
+  fill: var(--papier);
+  pointer-events: none;
+}
+
+/* Nástup po načítaní */
+.hero__obsah > * {
+  animation: nastup 1.3s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.hero__nadtitul { animation-delay: .15s; }
+.hero__mena     { animation-delay: .3s; }
+.hero__berieme  { animation-delay: .6s; }
+.hero__datum    { animation-delay: .75s; }
+.hero__tagline  { animation-delay: .95s; }
+
+@keyframes nastup {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* ============================================================
+   ÚVOD
+   ============================================================ */
+
+.uvod__mriezka {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 340px);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.uvod__foto { margin: 0; }
+
+@media (max-width: 880px) {
+  .uvod__mriezka { grid-template-columns: 1fr; }
+  .uvod__foto { max-width: 340px; margin-inline: auto; }
+}
+
+.uvod__veta {
+  font-family: var(--f-nadpis);
+  font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.2rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--terakota);
+  margin: 0 0 1.75rem;
+  max-width: 20ch;
+}
+
+.uvod__text p { margin: 0 0 1.15rem; color: var(--text-tlmeny); max-width: 52ch; }
+.uvod__text p:last-child { margin-bottom: 0; }
+
+/* Text na stred iba nad 425 px do 880 px (tablet a menší laptop).
+   Pri 425 px a menej ostáva text vľavo.
+   Musí byť za základnými pravidlami .uvod__veta / .uvod__text p,
+   inak ich margin-inline: auto neprebije. */
+@media (min-width: 426px) and (max-width: 880px) {
+  .uvod__text { text-align: center; }
+  .uvod__veta { max-width: 24ch; margin-inline: auto; }
+  .uvod__text p { margin-inline: auto; }
+}
+
+/* ============================================================
+   Rámiky fotiek — biely okraj + tieň, ako v referencii
+   ============================================================ */
+
+.ramik {
+  position: relative;
+  background: var(--biela);
+  padding: .7rem;
+  box-shadow: var(--tien-ramik);
+}
+
+.ramik img { width: 100%; }
+
+/* Oblúkový rám (arch) */
+.ramik--oblik {
+  border-radius: 260px 260px var(--radius) var(--radius);
+}
+.ramik--oblik img { border-radius: 254px 254px 0 0; }
+
+/* Diskrétny štítok pre dočasné fotky */
+.ramik__stitok {
+  position: absolute;
+  right: .7rem;
+  bottom: .7rem;
+  background: rgba(91, 46, 17, .72);
+  color: var(--papier);
+  font-size: .55rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: .3rem .6rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ============================================================
+   KEDY A KDE — dve karty
+   ============================================================ */
+
+.udalosti {
+  display: grid;
+  /* min(...) chráni pred pretečením na úzkych telefónoch: na displeji
+     užšom než ~340 px by inak karta ostala 300 px a dotkla by sa okraja. */
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 3.5rem;
+}
+
+.udalost {
+  display: flex;
+  flex-direction: column;
+  background: var(--papier);
+  border: 1px solid rgba(91, 46, 17, .13);
+  padding: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  position: relative;
+  transition: transform var(--prechod), box-shadow var(--prechod), border-color var(--prechod);
+}
+
+.sekcia--tmavsia .udalost { background: var(--papier); }
+
+.udalost:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px -30px rgba(91, 46, 17, .42);
+  border-color: rgba(150, 87, 45, .3);
+}
+
+.udalost__ikona {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 1.4rem;
+  color: var(--terakota);
+}
+
+.udalost__ikona svg { width: 100%; height: 100%; }
+
+.udalost__typ {
+  font-family: var(--f-telo);
+  font-size: .68rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--terakota);
+  margin: 0 0 .9rem;
+  text-indent: .3em;
+}
+
+.udalost__cas {
+  font-family: var(--f-nadpis);
+  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
+  line-height: 1;
+  color: var(--salvia);
+  margin: 0 0 .5rem;
+}
+
+.udalost__nazov {
+  font-family: var(--f-nadpis);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--hneda);
+  margin: 0 0 .35rem;
+  line-height: 1.35;
+}
+
+.udalost__adresa {
+  font-size: .92rem;
+  color: var(--text-tlmeny);
+  margin: 0 0 1.6rem;
+}
+
+/* Odkaz na mapu — decentný, s ikonou špendlíka. Používa ho harmonogram. */
+.mapa-odkaz {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  font-size: .82rem;
+  color: var(--terakota);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color var(--prechod), gap var(--prechod);
+}
+
+.mapa-odkaz svg { width: 1em; height: 1em; flex: 0 0 auto; }
+
+.mapa-odkaz:hover,
+.mapa-odkaz:focus-visible { border-bottom-color: currentColor; }
+.mapa-odkaz:hover { gap: .55rem; }
+
+.udalost__cara {
+  width: 40px;
+  height: 1px;
+  background: var(--bezova);
+  margin: 1.5rem auto;
+  border: 0;
+}
+
+.udalost__pozn {
+  font-size: .88rem;
+  color: var(--text-tlmeny);
+  margin: 0 0 1.75rem;
+  line-height: 1.65;
+}
+
+.udalost__pozn strong { color: var(--terakota); font-weight: 400; }
+
+/* Button „Ako sa tam dostať" — pripnutý dole, aby obe karty zarovnali rovnako */
+.udalost .btn {
+  align-self: center;
+  margin-top: auto;
+}
+
+/* Zdôraznenie času príchodu */
+.prichod {
+  display: inline-block;
+  background: rgba(150, 87, 45, .09);
+  border-left: 2px solid var(--terakota);
+  padding: 1rem 1.4rem;
+  text-align: left;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--text-tlmeny);
+  margin-top: .5rem;
+}
+
+.prichod b { color: var(--terakota); font-weight: 500; }
+
+/* ============================================================
+   DOPRAVA + MAPA
+   ============================================================ */
+
+.doprava__prepinac {
+  display: inline-flex;
+  gap: .25rem;
+  padding: .3rem;
+  background: rgba(91, 46, 17, .07);
+  border-radius: 999px;
+  margin: 0 auto 2.5rem;
+}
+
+.prep__btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--f-telo);
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--text-tlmeny);
+  padding: .8rem 1.8rem;
+  border-radius: 999px;
+  transition: background var(--prechod), color var(--prechod);
+}
+
+.prep__btn[aria-selected="true"] {
+  background: var(--terakota);
+  color: var(--papier);
+}
+
+.mapa__ramik {
+  position: relative;
+  background: var(--biela);
+  padding: .7rem;
+  box-shadow: var(--tien-ramik);
+}
+
+#mapa {
+  height: clamp(340px, 52vh, 520px);
+  width: 100%;
+  background: var(--papier-tmavsi);
+  z-index: 2;
+}
+
+/* Leaflet prispôsobenie palete */
+.leaflet-container { font-family: var(--f-telo); background: var(--papier-tmavsi); }
+
+/* Dlaždice pretónujeme do teplej — mapa tak patrí k zvyšku stránky
+   a nekričí modrozelenou uprostred papierových odtieňov.
+
+   Hodnoty sú ladené na dlaždice Google Maps, ktoré sú sýte a kontrastné. */
+.leaflet-tile-pane {
+  filter: sepia(.42) saturate(.72) brightness(1.03) contrast(.94) hue-rotate(-6deg);
+}
+
+/* Záložná vrstva CARTO (keď chýba kľúč ku Google) je od začiatku svetlejšia
+   a menej sýta. Filter vyššie by ju vybielil do nečitateľna, tak jej uberieme
+   jas a pridáme kontrast so sýtosťou — nech sú ulice stále vidieť. */
+.mapa--zaloha .leaflet-tile-pane {
+  filter: sepia(.32) saturate(.95) brightness(.965) contrast(1.06) hue-rotate(-6deg);
+}
+
+.leaflet-control-zoom a {
+  color: var(--hneda) !important;
+  background: var(--papier) !important;
+  border-color: rgba(91, 46, 17, .15) !important;
+}
+.leaflet-control-zoom a:hover { background: var(--bezova) !important; }
+
+.leaflet-popup-content-wrapper {
+  background: var(--papier);
+  color: var(--hneda);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 40px -14px rgba(91, 46, 17, .5);
+}
+.leaflet-popup-tip { background: var(--papier); }
+.leaflet-popup-content { margin: .9rem 1.1rem; font-size: .86rem; line-height: 1.55; }
+.leaflet-popup-content b { font-family: var(--f-nadpis); font-size: 1.05rem; font-weight: 500; }
+.leaflet-popup-content .pop-typ {
+  display: block;
+  font-size: .6rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--terakota);
+  margin-bottom: .25rem;
+}
+
+/* Vlastné piny */
+.pin {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid var(--papier);
+  box-shadow: 0 5px 16px -3px rgba(43, 22, 10, .55);
+}
+.pin span { transform: rotate(45deg); display: grid; place-items: center; color: #fff; font-family: var(--f-nadpis); font-weight: 600; font-size: 16px; line-height: 1; }
+.pin--miesto { background: var(--terakota); }
+.pin--parking { background: var(--salvia); }
+
+.mapa__legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+  font-size: .78rem;
+  color: var(--text-tlmeny);
+}
+
+.mapa__legenda span { display: inline-flex; align-items: center; gap: .55rem; }
+
+.bodka { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 auto; }
+.bodka--miesto { background: var(--terakota); }
+.bodka--parking { background: var(--salvia); }
+
+/* Poznámka pod legendou — parkovanie v centre je všade platené.
+   Zámerne v plnej farbe textu, nie tlmená ako legenda: je to informácia,
+   ktorú hosť potrebuje zachytiť, nie vysvetlivka k mape. */
+.mapa__pozn {
+  max-width: 52ch;
+  margin: .85rem auto 0;
+  text-align: center;
+  font-size: .78rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Autom/Pešo stoja nad mapou — zdola treba odsadiť prepínač cieľa. */
+.doprava__sposoby {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 2.5rem;
+  margin: 3.5rem 0;
+}
+
+.sposob__hlavicka {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: .9rem;
+}
+
+.sposob__hlavicka svg { width: 26px; height: 26px; color: var(--terakota); flex: 0 0 auto; }
+
+.sposob__nazov {
+  font-family: var(--f-nadpis);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--salvia);
+}
+
+.sposob p { margin: 0; color: var(--text-tlmeny); font-size: .95rem; }
+
+/* ============================================================
+   DOBRÉ VEDIEŤ — akordeón
+   ============================================================ */
+
+.akordeon { border-top: 1px solid rgba(91, 46, 17, .16); margin-top: 3rem; }
+
+.polozka { border-bottom: 1px solid rgba(91, 46, 17, .16); }
+
+.polozka__tlacidlo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem .25rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--f-nadpis);
+  font-size: clamp(1.2rem, 1rem + .6vw, 1.6rem);
+  color: var(--salvia);
+  transition: color var(--prechod);
+}
+
+.polozka__tlacidlo:hover { color: var(--terakota); }
+
+/* Rozbalená položka má hnedý nadpis — oddelí sa tak od textu pod ním. */
+.polozka__tlacidlo[aria-expanded="true"] { color: var(--terakota); }
+
+.polozka__znak {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.polozka__znak::before,
+.polozka__znak::after {
+  content: '';
+  position: absolute;
+  background: var(--terakota);
+  transition: transform var(--prechod);
+}
+.polozka__znak::before { top: 7px; left: 0; width: 15px; height: 1px; }
+.polozka__znak::after  { left: 7px; top: 0; width: 1px; height: 15px; }
+
+.polozka__tlacidlo[aria-expanded="true"] .polozka__znak::after { transform: scaleY(0); }
+
+.polozka__obsah {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .55s cubic-bezier(.22, .61, .36, 1);
+}
+
+.polozka__tlacidlo[aria-expanded="true"] + .polozka__obsah { grid-template-rows: 1fr; }
+
+.polozka__vnutro { overflow: hidden; }
+
+.polozka__vnutro > div { padding: 0 .25rem 2rem; max-width: 62ch; }
+
+.polozka__vnutro p { margin: 0 0 1rem; color: var(--text-tlmeny); }
+.polozka__vnutro p:last-child { margin-bottom: 0; }
+
+.polozka__vnutro strong { color: var(--hneda); font-weight: 500; }
+
+.polozka__vnutro .zvyraznene {
+  font-family: var(--f-nadpis);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--terakota);
+}
+
+/* ============================================================
+   HARMONOGRAM — časová os
+   Obsah stavia main.js z poľa `harmonogram` v config.js.
+   ============================================================ */
+
+/* Stĺpec vľavo drží tri veci v jednej osi:
+     0–84px    čas (zarovnaný vpravo)
+     108px     linka a stred krúžku
+     132px     text
+   Medzery 20px / 19px — krúžok potrebuje okolo seba vzduch,
+   inak sa zlepí s časom. */
+.osa {
+  list-style: none;
+  margin: 3.5rem 0 0;
+  padding: 0 0 0 132px;
+  position: relative;
+}
+
+/* Zvislá linka — od prvého krúžku nadol; posledný kúsok sa stráca,
+   aby bolo vidieť, že deň pokračuje (program doplníme neskôr). */
+.osa::before {
+  content: '';
+  position: absolute;
+  left: 108px;
+  top: .55rem;
+  bottom: .55rem;
+  width: 1px;
+  background: linear-gradient(to bottom,
+              var(--bezova) calc(100% - 5.5rem),
+              rgba(217, 202, 186, 0) 100%);
+}
+
+/* Prázdna položka na konci osi — priestor pre miznúcu linku */
+.osa__koniec { height: 5.5rem; }
+
+.osa__bod {
+  position: relative;
+  margin-bottom: 2.1rem;
+}
+
+.osa__bod:last-child { margin-bottom: 0; }
+
+.osa__cas {
+  position: absolute;
+  left: -132px;
+  top: -.15rem;
+  width: 84px;
+  text-align: right;
+  font-family: var(--f-nadpis);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--salvia);
+  font-variant-numeric: tabular-nums;   /* aby čísla nepodskakovali */
+}
+
+.osa__znak {
+  position: absolute;
+  left: -28px;          /* 132 − 28 = 104 → stred krúžku na 108,5, presne na linke */
+  top: .3rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--terakota);
+}
+
+.osa__nazov {
+  font-family: var(--f-nadpis);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--hneda);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.osa__popis {
+  font-size: .88rem;
+  color: var(--text-tlmeny);
+  line-height: 1.65;
+  margin: .3rem 0 0;
+  max-width: 52ch;
+}
+
+.osa__mapa { margin-top: .6rem; }
+
+/* Mobil — 84px stĺpec času by na úzkom displeji zožral štvrtinu
+   šírky a názvy by sa lámali po slabikách. Čas ide nad názov,
+   linka s krúžkami sa len presunie k ľavému okraju a jej koniec
+   sa stráca rovnako ako na desktope — deň pokračuje. */
+@media (max-width: 560px) {
+  .osa { padding-left: 28px; margin-top: 2.5rem; }
+
+  .osa::before {
+    left: 4px;
+    top: .6rem;
+    bottom: 0;
+    background: linear-gradient(to bottom,
+                var(--bezova) calc(100% - 4.5rem),
+                rgba(217, 202, 186, 0) 100%);
+  }
+
+  .osa__bod { margin-bottom: 1.9rem; }
+
+  /* Priestor pre miznúcu linku — o niečo kratší než na desktope */
+  .osa__koniec { height: 4.5rem; }
+
+  .osa__cas {
+    position: static;
+    display: block;
+    width: auto;
+    text-align: left;
+    font-size: 1.3rem;
+    color: var(--terakota);
+    margin-bottom: .3rem;
+  }
+
+  /* 28px odsadenie − 28 = 0 → stred krúžku na 4,5px, presne na linke */
+  .osa__znak {
+    left: -28px;
+    top: .4rem;
+  }
+}
+
+.harmonogram__cakanie {
+  text-align: center;
+  padding: clamp(3rem, 7vw, 5rem) 2rem;
+  border: 1px dashed rgba(150, 87, 45, .4);
+  background: rgba(150, 87, 45, .04);
+}
+
+.harmonogram__cakanie svg { width: 40px; height: 40px; color: var(--terakota); opacity: .65; margin-bottom: 1.25rem; }
+
+.harmonogram__cakanie p { margin: 0 auto; max-width: 44ch; color: var(--text-tlmeny); }
+
+.harmonogram__cakanie .veta {
+  font-family: var(--f-nadpis);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + .7vw, 1.55rem);
+  color: var(--salvia);
+  margin-bottom: .75rem;
+}
+
+/* ============================================================
+   RSVP výzva
+   ============================================================ */
+
+.vyzva {
+  position: relative;
+  text-align: center;
+  padding-block: calc(var(--medzera) * 1.15);
+  background: var(--hneda);
+  color: var(--papier);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Pozadím je spoločná fotka páru. Necháva sa ostrá — čitateľnosť textu
+   drží teplý závoj (.vyzva::after), nie rozostrenie.
+
+   V ukážkovej verzii je to voľná fotografia (CC0), nie skutočný pár.
+
+   Sú to dve rôzne fotky, lebo jedna nevyhovie obom tvarom obrazovky:
+     formular.jpg        — široký záber (2400 px) pre tablet a počítač
+     formular-mobil.jpg  — fotka na výšku pre telefóny. Zo širokého záberu by
+       úzky displej ukázal sotva tretinu šírky a jeden z dvojice by z neho
+       vypadol, preto má mobil vlastnú fotku.
+   Obe web verzie vyrobí nastroje/obrazky.py. */
+.vyzva::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #4A2510 url('../img/formular-mobil.jpg') no-repeat center / cover;
+  filter: saturate(1.05) brightness(.95);
+}
+
+/* Od tabletu je okno dosť široké na to, aby sa doň zmestili obaja — vtedy
+   nastupuje pôvodný široký záber. */
+@media (min-width: 720px) {
+  .vyzva::before {
+    background-image: url('../img/formular.jpg');
+    background-position: center 42%;
+  }
+}
+
+/* Závoj je slabší než pri kvetinovom pozadí — fotka je sama o sebe tmavá
+   a pri silnejšom závoji by z páru ostali len siluety. Radiálna vrstva pritmaví
+   stred, kde stojí text; okraje s dvojicou nechá svetlejšie. */
+.vyzva::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(43, 22, 10, .58), rgba(43, 22, 10, .46) 45%, rgba(43, 22, 10, .64)),
+    radial-gradient(85% 70% at 50% 48%, rgba(43, 22, 10, .42), rgba(43, 22, 10, .12) 78%, rgba(43, 22, 10, 0));
+}
+
+/* Zvlnené okraje — pás sa nahor aj nadol „otvára" do papierových sekcií */
+.vyzva__vlna {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  z-index: 3;
+  width: calc(100% + 4px);
+  height: clamp(48px, 7vw, 110px);
+  fill: var(--papier);
+  pointer-events: none;
+}
+
+.vyzva__vlna--hore { top: -1px; }
+.vyzva__vlna--dole { bottom: -1px; }
+
+.vyzva .nadtitul { color: var(--tehla); }
+
+.vyzva__titul {
+  font-family: var(--f-script);
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 4.4rem);
+  line-height: 1;
+  margin: 0 0 1.5rem;
+  padding-top: .1em;
+}
+
+.vyzva__text {
+  max-width: 48ch;
+  margin: 0 auto 1.25rem;
+  color: rgba(245, 241, 235, .9);
+}
+
+.vyzva__prosba {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--f-nadpis);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--tehla);
+  margin-bottom: 2.5rem;
+}
+
+/* Vlastné srdce namiesto emoji — 🤍 sa na väčšine systémov
+   vykreslí fialkasto a bije sa s paletou. */
+.srdce {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex: 0 0 auto;
+  vertical-align: -.12em;
+}
+
+.vyzva__prosba .srdce { color: var(--papier); width: .85em; height: .85em; }
+.srdce--pata { color: var(--tehla); width: .9em; height: .9em; margin-left: .15em; }
+
+.vyzva .btn {
+  --bg: var(--papier);
+  --fg: var(--salvia);
+}
+.vyzva .btn::after { background: var(--terakota); }
+
+@media (hover: hover) {
+  .vyzva .btn:hover { color: var(--papier); border-color: var(--terakota); }
+}
+
+/* ============================================================
+   KONTAKT
+   ============================================================ */
+
+/* Karty sú zatiaľ len jedna (núdzový kontakt); ak pribudne druhá
+   — na obrad a na hostinu — postavia sa vedľa seba. */
+.kontakt__karty {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 2rem;
+  margin: 3rem auto 0;
+  max-width: 720px;
+}
+
+.kontakt__karta {
+  text-align: center;
+  padding: 2.5rem 1.75rem;
+  border: 1px solid rgba(91, 46, 17, .13);
+  background: var(--papier);
+}
+
+/* Zvýraznená karta — núdzový kontakt v strede */
+.kontakt__karta--zvyraznena {
+  border-color: rgba(150, 87, 45, .45);
+  background: rgba(150, 87, 45, .06);
+  box-shadow: 0 14px 32px rgba(91, 46, 17, .1);
+}
+
+.kontakt__karta .kontakt__stitok {
+  display: inline-block;
+  margin: 0 0 1rem;
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--papier);
+  background: var(--terakota);
+  padding: .35rem .85rem;
+  border-radius: 999px;
+}
+
+.kontakt__karta h3 {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--salvia);
+  margin-bottom: .6rem;
+}
+
+.kontakt__karta p { margin: 0; color: var(--text-tlmeny); font-size: .93rem; }
+
+.kontakt__karta a { font-size: 1.05rem; }
+
+/* Meno človeka nad číslom — hosť vie, komu bude volať */
+.kontakt__meno {
+  margin-top: 1.1rem !important;
+  font-family: var(--f-nadpis);
+  font-style: italic;
+  color: var(--salvia);
+}
+
+.cislo { font-size: 1.05rem; letter-spacing: .04em; }
+.cislo { margin-top: .35rem !important; }
+
+/* Kým číslo nepoznáme, nesmie vyzerať klikateľne */
+.cislo--chyba { color: var(--salvia-svet); letter-spacing: .12em; }
+
+/* Záverečná poznámka pod kontaktnými kartami — úplný záver stránky */
+.zaver { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.zaver .perex { font-size: .93rem; }
+
+.doplnime {
+  display: inline-block;
+  margin-top: .5rem;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--terakota);
+  background: rgba(150, 87, 45, .1);
+  padding: .35rem .8rem;
+  border-radius: 999px;
+}
+
+/* Menší štítok pri jedlách v menu — bez horného odsadenia */
+.menu-karta__zoznam .doplnime { margin-top: 0; font-size: .62rem; padding: .2rem .55rem; }
+
+/* Odkaz, ktorý zatiaľ nikam nevedie („pripravujeme“) */
+.odkaz-priprava {
+  color: var(--terakota);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(150, 87, 45, .4);
+  padding-bottom: 1px;
+  transition: color var(--prechod), border-color var(--prechod);
+}
+.odkaz-priprava:hover { color: var(--hneda); border-bottom-color: var(--hneda); }
+
+/* QR kód + odkaz na album v jednom riadku */
+.qr-riadok {
+  margin: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.qr-riadok__text {
+  /* Základ 14rem, ale smie sa zmenšiť — na úzkom mobile radšej
+     zalomí pod QR kód, než by ho vytlačil z riadku. */
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.qr__popis {
+  margin: .5rem 0 0;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--text-tlmeny, var(--hneda));
+}
+.qr__ramik {
+  background: var(--biela);
+  padding: .75rem;
+  border-radius: var(--radius);
+  box-shadow: var(--tien-ramik);
+  flex: none;
+}
+.qr__kod {
+  display: block;
+  /* Adresa Apps Scriptu je dlhá, takže kód má hustú mriežku —
+     pri menšom rozmere by ho telefón z obrazovky lovil ťažko. */
+  width: 145px;
+  height: 145px;
+  color: var(--hneda);
+}
+
+/* Na mobile sa QR zalomí pod text — nech aspoň nesedí pri kraji. */
+@media (max-width: 560px) {
+  .qr-riadok { justify-content: center; }
+  .qr__ramik { margin-inline: auto; }
+}
+
+/* Dve menu karty (Menu A / Menu B) priamo na stránke */
+.menu-karty {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;   /* každá karta si drží vlastnú výšku — rozbalenie jednej nezväčší druhú */
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.menu-karta {
+  background: var(--papier);
+  border: 1px solid rgba(150, 87, 45, .18);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.4rem;
+}
+.menu-karta__stitok {
+  font-family: var(--f-nadpis);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--terakota);
+  margin: 0 0 .2rem;
+}
+.menu-karta__podnazov {
+  font-size: .82rem;
+  color: var(--text-tlmeny, var(--hneda));
+  line-height: 1.5;
+  margin: 0 0 .85rem;
+}
+
+/* Na stránke je zloženie menu rovno otvorené — bez prepínača.
+   Vo formulári zostáva za tlačidlom „Zobraziť zloženie" (formular.css). */
+.menu-zlozenie { padding-top: 1rem; }
+
+.menu-karta__poznamka {
+  margin: .9rem 0 0;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--text-tlmeny);
+}
+
+.menu-karta__zoznam {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-karta__zoznam li {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .65rem 0;
+  border-top: 1px solid rgba(150, 87, 45, .12);
+}
+.menu-karta__zoznam li:first-child { border-top: 0; padding-top: 0; }
+.menu-karta__chod {
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--terakota);
+}
+.menu-karta__jedlo {
+  color: var(--hneda);
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .menu-karty { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   PÄTA
+   ============================================================ */
+
+.pata {
+  background: var(--hneda);
+  color: rgba(245, 241, 235, .75);
+  text-align: center;
+  padding-top: clamp(5rem, 10vw, 8rem);
+  /* env(...) drží text nad gesto-lištou iPhonu v prehliadači na celú výšku */
+  padding-bottom: calc(clamp(3.5rem, 6vw, 5rem) + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Zvlnený horný okraj — zrkadlí podpisový ťah z päty hero sekcie */
+.pata__vlna {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: -1px;
+  z-index: 3;
+  width: calc(100% + 4px);
+  height: clamp(48px, 7vw, 110px);
+  fill: var(--papier);
+  pointer-events: none;
+}
+
+.pata__monogram {
+  font-family: var(--f-script);
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
+  color: var(--papier);
+  line-height: 1;
+  padding-top: .1em;
+  margin: 0 0 .75rem;
+}
+
+.pata__datum {
+  font-family: var(--f-nadpis);
+  letter-spacing: .3em;
+  font-size: .95rem;
+  margin: 0 0 2rem;
+  text-indent: .3em;
+}
+
+.pata__odkazy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pata__odkazy a {
+  color: rgba(245, 241, 235, .8);
+  text-decoration: none;
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: color var(--prechod);
+}
+
+.pata__odkazy a:hover { color: var(--tehla); }
+
+.pata__pozn { font-size: .74rem; color: rgba(245, 241, 235, .6); margin: 0; }  /* .45 → .6, aby prešlo AA (4.7:1) */
+
+/* Podpis autora — len v ukážkovej verzii. V ostrej verzii ho zmažte,
+   svadobný web klienta cudzí podpis nepotrebuje.
+
+   Oddelený tenkou linkou, aby nesplynul so záverečným pozdravom. */
+.pata__autor {
+  margin: 2.2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 241, 235, .18);
+  max-width: 40ch;
+  font-size: .72rem;
+  letter-spacing: .04em;
+  color: rgba(245, 241, 235, .5);
+}
+
+.pata__autor a {
+  color: rgba(245, 241, 235, .85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(245, 241, 235, .35);
+  padding-bottom: 1px;
+  transition: color var(--prechod), border-color var(--prechod);
+}
+
+.pata__autor a:hover,
+.pata__autor a:focus-visible {
+  color: var(--tehla);
+  border-bottom-color: var(--tehla);
+}

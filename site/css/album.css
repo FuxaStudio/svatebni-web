@@ -1,0 +1,162 @@
+/* ============================================================
+   ALBUM — stránka, kam hostia nahrávajú fotky (album.html)
+
+   Stavia na štýloch formulára (formular.css): karta je .blok,
+   políčko na meno je .pole. Tu je len to, čo formulár nemá —
+   výber súborov a zoznam s priebehom nahrávania.
+   ============================================================ */
+
+.album { margin-bottom: 2rem; }
+
+/* ---------- Výber súborov ----------
+   Systémové „Vybrať súbor" je na každom zariadení iné a škaredé.
+   Skryjeme ho a klikanie prevezme štítok okolo neho, ktorý vyzerá
+   ako obyčajné tlačidlo webu. */
+.album__vyber {
+  display: block;
+  margin-top: 1.75rem;
+}
+
+.album__vyber input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.album__btn {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Skryté políčko nedokáže mať vlastný obrys pri prechode klávesnicou,
+   preto ho kreslíme na tlačidlo. */
+.album__vyber input:focus-visible + .album__btn {
+  outline: 2px solid var(--terakota);
+  outline-offset: 3px;
+}
+
+.album__pozn {
+  margin: .8rem 0 0;
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--text-tlmeny);
+}
+
+.album__nenastavene {
+  margin: 0;
+  padding: .9rem 1rem;
+  border-left: 3px solid var(--terakota);
+  background: var(--papier-tmavsi);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+/* ---------- Zoznam nahrávaných súborov ---------- */
+
+.album__zoznam {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.polozka-suboru {
+  padding: .85rem 0;
+  border-top: 1px solid rgba(91, 46, 17, .12);
+  font-size: .95rem;
+}
+.polozka-suboru:first-child { border-top: none; }
+
+.polozka-suboru__riadok {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.polozka-suboru__nazov {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hneda);
+}
+
+.polozka-suboru__stav {
+  flex: none;
+  font-size: .84rem;
+  color: var(--text-tlmeny);
+  font-variant-numeric: tabular-nums;
+}
+
+.polozka-suboru--hotovo .polozka-suboru__stav { color: var(--terakota); }
+.polozka-suboru--chyba  .polozka-suboru__stav { color: #A33A22; }
+
+/* Dôvod chyby býva celá veta — nech si sadne pod názov súboru
+   a nevytlačí ho z riadku. */
+.polozka-suboru--chyba .polozka-suboru__riadok {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .15rem;
+}
+.polozka-suboru--chyba .polozka-suboru__stav { white-space: normal; }
+
+.pruh {
+  height: 3px;
+  margin-top: .55rem;
+  background: var(--papier-tmavsi);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.pruh__vypln {
+  height: 100%;
+  width: 0;
+  background: var(--terakota);
+  transition: width .25s ease-out;
+}
+
+.polozka-suboru--hotovo .pruh,
+.polozka-suboru--chyba .pruh { display: none; }
+
+/* ---------- Hlášky ---------- */
+
+.album__hlaska {
+  margin-top: 1.5rem;
+  padding: .9rem 1rem;
+  border-left: 3px solid var(--terakota);
+  background: var(--papier-tmavsi);
+  font-size: .93rem;
+  line-height: 1.6;
+}
+
+.album__hlaska--chyba { border-left-color: #A33A22; }
+
+/* „Pridať ďalšie" je druhoradé — vedľa hlavného tlačidla by dve rovnako
+   plné tlačidlá pôsobili, že si hosť má vybrať medzi nimi. Preto len obrys;
+   po nájazde myšou sa vyfarbí (výplň .btn::after je tu terakotová). */
+.album__znova {
+  --bg: transparent;
+  --fg: var(--terakota);
+  width: 100%;
+  margin-top: 1.25rem;
+  border-color: rgba(150, 87, 45, .45);
+}
+
+.album__znova::after { background: var(--terakota); }
+
+@media (hover: hover) {
+  .album__znova:hover {
+    color: var(--papier);
+    border-color: var(--terakota);
+  }
+}
+
+.album__sukromie {
+  margin: 0;
+  text-align: center;
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--text-tlmeny);
+}

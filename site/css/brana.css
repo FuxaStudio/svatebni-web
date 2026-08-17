@@ -1,0 +1,257 @@
+/* ============================================================
+   BRÁNA — vstupné heslo
+   Uvítacia obrazovka, ktorá stránku otvorí až po zadaní hesla.
+   Heslo a text pod ním sa menia v js/config.js (sekcia 0).
+   ============================================================ */
+
+/* Kým skript nerozhodne, či je odomknuté, brána nie je vidieť.
+   Triedu „zamknute“ dáva na <html> súbor js/brana.js — ešte predtým,
+   než sa vykreslí telo stránky, takže obsah ani na chvíľu neprebliskne. */
+.brana { display: none; }
+
+html.zamknute { overflow: hidden; }
+
+/* Pri zamknutej stránke nie je z obsahu vidieť vôbec nič — a nedostane sa
+   k nemu ani čítačka pre nevidiacich, ani prechádzanie tabulátorom.
+   Zámerne „visibility“, nie „display: none“: skrytý obsah si tak stále
+   drží svoje rozmery, takže mapa v sekcii Doprava vie, aká je veľká,
+   a po odomknutí sa vykreslí správne. */
+html.zamknute body > *:not(.brana) { visibility: hidden !important; }
+
+html.zamknute .brana,
+.brana--vidno { display: flex; }
+
+.brana {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: calc(var(--medzera) * .45) var(--gutter);
+  background: var(--papier);
+  transition: opacity .55s ease;
+}
+
+/* Rovnaká papierová textúra ako na zvyšku webu — brána je nepriehľadná,
+   takže tú z <body> prekryje a musí si ju priniesť vlastnú. */
+.brana::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+}
+
+/* Odchod po zadaní správneho hesla — stránka sa spod brány vynorí. */
+.brana--odchod { opacity: 0; pointer-events: none; }
+
+.brana__obsah {
+  position: relative;
+  width: min(100%, 27rem);
+  margin: auto;
+  text-align: center;
+  animation: branaPrichod .9s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+@keyframes branaPrichod {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.brana__nadtitul { margin-bottom: .9rem; }
+
+.brana__titul {
+  font-size: clamp(2.9rem, 2rem + 4.4vw, 4.4rem);
+  color: var(--terakota);
+}
+
+/* ---------- Ozdoba: linka — srdiečko — linka ---------- */
+
+.brana__ozdoba {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  color: var(--terakota);
+  margin: 1.5rem 0 1.7rem;
+}
+
+.brana__ozdoba span {
+  height: 1px;
+  width: min(4.5rem, 15vw);
+  background: currentColor;
+  opacity: .45;
+}
+
+.brana__ozdoba span:first-child { background: linear-gradient(to right, transparent, currentColor); }
+.brana__ozdoba span:last-child  { background: linear-gradient(to left,  transparent, currentColor); }
+
+/* ---------- Texty ---------- */
+
+.brana__text {
+  margin: 0 auto 2.2rem;
+  max-width: 30ch;
+  color: var(--text-tlmeny);
+  text-wrap: balance;
+}
+
+/* ---------- Ukážkové heslo ----------
+   Len v ukážkovej verzii (config.js → hesloUkazka: true). Značku vkladá
+   brana.js, aby sa nemusela písať do všetkých troch stránok — a aby po
+   vypnutí prepínača nezostala v HTML žiadna stopa.
+
+   Je to tlačidlo, nie odstavec: kliknutie heslo rovno vyplní a vstúpi,
+   takže na mobile netreba nič prepisovať. */
+.brana__ukazka {
+  display: block;
+  width: 100%;
+  margin: 0 0 2.1rem;
+  padding: 1.05rem 1.3rem .95rem;
+  font: inherit;
+  text-align: center;
+  background: rgba(150, 87, 45, .07);
+  border: 1px dashed var(--terakota);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--prechod), border-color var(--prechod);
+}
+
+@media (hover: hover) {
+  .brana__ukazka:hover { background: rgba(150, 87, 45, .14); }
+}
+
+.brana__ukazka:focus-visible {
+  outline: 2px solid var(--terakota);
+  outline-offset: 3px;
+}
+
+.brana__ukazka-stitok {
+  display: block;
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--salvia);
+}
+
+/* Prestrkanie posunie číslo o kus doľava — text-indent to vráti späť,
+   nech heslo sedí naozaj v strede rámčeka. */
+.brana__ukazka-heslo {
+  display: block;
+  margin: .4rem 0 .35rem;
+  font-family: var(--f-nadpis);
+  font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3rem);
+  line-height: 1;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  color: var(--terakota);
+}
+
+.brana__ukazka-akcia {
+  display: block;
+  font-size: .76rem;
+  color: var(--salvia-svet);
+}
+
+.brana__label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--salvia);
+  margin-bottom: .85rem;
+}
+
+/* ---------- Políčko na heslo ---------- */
+
+.brana__vstup {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--f-nadpis);
+  /* Prestrkanie posunie text o pol znaku doľava — text-indent to vráti späť,
+     aby heslo sedelo naozaj v strede políčka. */
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.7rem);
+  letter-spacing: .48em;
+  text-indent: .48em;
+  text-align: center;
+  color: var(--hneda);
+  background: var(--biela);
+  border: 1px solid rgba(91, 46, 17, .22);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  transition: border-color var(--prechod), box-shadow var(--prechod), background var(--prechod);
+}
+
+/* Bodky naznačujú, koľko znakov má heslo. Vlastné písmo aj veľkosť,
+   nech vyzerajú ako naznačenie, nie ako už vyplnené heslo. */
+.brana__vstup::placeholder {
+  color: #C4B4A2;
+  font-family: var(--f-telo);
+  font-size: 1.25rem;
+  letter-spacing: .42em;
+  opacity: 1;   /* Firefox placeholderu inak sám uberá krytie */
+}
+
+.brana__vstup:focus {
+  outline: none;
+  border-color: var(--terakota);
+  box-shadow: 0 0 0 3px rgba(150, 87, 45, .14);
+}
+
+.brana__vstup[aria-invalid="true"] {
+  border-color: #A33A22;
+  background: rgba(163, 58, 34, .04);
+}
+
+/* Zlé heslo — políčko krátko pokrúti hlavou. */
+.brana__vstup--mimo { animation: branaMykanie .45s cubic-bezier(.36, .07, .19, .97) both; }
+
+@keyframes branaMykanie {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+/* ---------- Hláška o zlom hesle ---------- */
+
+.brana__chyba {
+  margin: .85rem 0 0;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: #A33A22;
+}
+
+/* ---------- Tlačidlo a pomôcka ---------- */
+
+.brana__btn { margin-top: 1.6rem; width: 100%; }
+
+.brana__pomocka {
+  margin: 1.5rem 0 0;
+  font-size: .82rem;
+  line-height: 1.6;
+  color: var(--salvia-svet);
+  text-wrap: balance;
+}
+
+/* ---------- Bez JavaScriptu ---------- */
+
+/* Skryté, kým beží JavaScript. Zobrazí ho <noscript> v hlavičke stránky —
+   bez skriptu sa heslo nedá overiť, takže obsah radšej neukážeme vôbec. */
+.brana__nojs {
+  display: none;
+  margin: 0;
+  color: var(--text-tlmeny);
+  text-wrap: balance;
+}
+
+/* ---------- Malé displeje ---------- */
+
+@media (max-width: 560px) {
+  .brana { padding: 2.5rem var(--gutter); align-items: flex-start; }
+  .brana__text { margin-bottom: 1.9rem; }
+}

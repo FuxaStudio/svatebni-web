@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="sk" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotky od Vás — Miška &amp; Kubo</title>
+<meta name="description" content="Pridajte svoje fotky a videá zo svadby Miška a Kubo, 10. 9. 2027.">
+<meta name="theme-color" content="#96572D">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='16' text-anchor='middle' font-size='26' fill='%2396572D'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+
+<link rel="preload" href="fonts/greatvibes-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sekcie.css">
+<link rel="stylesheet" href="css/formular.css">
+<link rel="stylesheet" href="css/album.css">
+<link rel="stylesheet" href="css/brana.css">
+
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<!-- Bez JavaScriptu sa heslo nedá overiť — v tom prípade ukážeme len bránu
+     s vysvetlením a obsah stránky zostane skrytý. -->
+<noscript><style>
+  .brana { display: flex !important; }
+  body > *:not(.brana) { visibility: hidden !important; }
+  .brana__forma { display: none; }
+  .brana__nojs  { display: block; }
+</style></noscript>
+
+<!-- Nastavenie a brána sa načítavajú už tu v hlavičke, aby stránka pri
+     zamknutí ani na okamih neprebliskla. Ostatné skripty sú na konci tela. -->
+<script src="js/config.js"></script>
+<script src="js/brana.js"></script>
+</head>
+
+<body class="strana-rsvp">
+
+<!-- ==========================================================
+     BRÁNA — rovnaká ako na hlavnej stránke, nech sa sem nedá
+     vojsť zadnými dvierkami. Heslo meníte v js/config.js (sekcia 0).
+     ========================================================== -->
+<div class="brana" id="brana" role="dialog" aria-modal="true" aria-labelledby="branaTitul">
+  <div class="brana__obsah">
+    <p class="nadtitul brana__nadtitul">10 · 09 · 2027</p>
+    <h1 class="brana__titul script" id="branaTitul">Miška &amp; Kubo</h1>
+
+    <div class="brana__ozdoba" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" width="13" height="13" focusable="false"><path fill="currentColor" d="M12 21s-7.5-4.7-9.3-9.2C1.2 8.3 3.2 5 6.4 5 8.3 5 9.9 6 12 8.3 14.1 6 15.7 5 17.6 5c3.2 0 5.2 3.3 3.7 6.8C19.5 16.3 12 21 12 21z"/></svg>
+      <span></span>
+    </div>
+
+    <p class="brana__text">Táto stránka je len pre našich hostí.<br>Vstúpite na ňu heslom.</p>
+
+    <form class="brana__forma" id="branaForma" novalidate>
+      <label class="brana__label" for="branaHeslo">Heslo</label>
+      <input class="brana__vstup" id="branaHeslo" name="heslo" type="text"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             aria-describedby="branaPomocka">
+      <p class="brana__chyba" id="branaChyba" role="alert" hidden></p>
+      <button class="btn brana__btn" type="submit"><span>Vstúpiť</span></button>
+      <p class="brana__pomocka" id="branaPomocka"></p>
+    </form>
+
+    <p class="brana__nojs">
+      Na vstup je potrebný zapnutý JavaScript. Zapnite ho, prosím,
+      v nastaveniach prehliadača a stránku načítajte znova.
+    </p>
+  </div>
+</div>
+
+<!-- ==========================================================
+     NAVIGÁCIA (rovnaká ako na hlavnej stránke; odkazy mieria na index.html)
+     ========================================================== -->
+<nav class="nav nav--prilepena" id="nav">
+  <a class="nav__monogram" href="index.html#hero" aria-label="Miška a Kubo — na hlavnú stránku">M &amp; K</a>
+
+  <ul class="nav__odkazy" id="navOdkazy">
+    <li><a class="nav__odkaz" href="index.html#kedy-a-kde">Kedy a kde</a></li>
+    <li><a class="nav__odkaz" href="index.html#doprava">Doprava</a></li>
+    <li><a class="nav__odkaz" href="index.html#dobre-vediet">Dobré vedieť</a></li>
+    <li><a class="nav__odkaz" href="index.html#harmonogram">Harmonogram</a></li>
+    <li><a class="nav__odkaz" href="index.html#kontakt">Kontakt</a></li>
+    <li class="nav__cta"><a class="nav__rsvp nav__rsvp--vmenu" href="index.html">Späť na stránku</a></li>
+  </ul>
+
+  <a class="nav__rsvp" href="index.html">Späť na stránku</a>
+
+  <button class="nav__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navOdkazy">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="rsvp">
+  <div class="obal obal--uzky">
+
+    <header class="rsvp__hlavicka">
+      <p class="nadtitul">Miška &amp; Kubo · 10. 9. 2027</p>
+      <h1 class="rsvp__titul script">Fotky od Vás</h1>
+
+      <p class="rsvp__perex">
+        Ak ste dnes niečo pekné odfotili či natočili, <strong>pridajte to sem</strong> —
+        pozrieme si náš deň aj Vašimi očami. Nič si nemusíte zakladať
+        ani sa nikam prihlasovať.
+      </p>
+    </header>
+
+    <!-- ====================================================
+         KARTA NA NAHRÁVANIE
+         ==================================================== -->
+    <section class="blok album" aria-labelledby="albumTitul">
+      <h2 class="blok__titul" id="albumTitul">Pridať do albumu</h2>
+
+      <!-- Kým nie je v config.js adresa skriptu, stránka nemá kam
+           nahrávať — povieme to rovno a tlačidlo skryjeme. -->
+      <p class="album__nenastavene" id="albumNenastavene" hidden>
+        Nahrávanie ešte nie je zapnuté. Adresa albumu sa dopĺňa v <code>js/config.js</code>
+        (položka <code>albumEndpoint</code>).
+      </p>
+
+      <div id="albumObsah">
+        <div class="pole">
+          <label class="pole__popis" for="meno">Vaše meno <span class="volitelne">(nepovinné)</span></label>
+          <p class="pole__pomoc">Budeme vedieť, komu za fotky poďakovať.</p>
+          <input class="pole__vstup" type="text" id="meno" autocomplete="name" placeholder="napr. Jana Nováková">
+        </div>
+
+        <label class="album__vyber">
+          <input type="file" id="subory" multiple accept="image/*,video/*">
+          <span class="btn album__btn"><span>Vybrať fotky a videá</span></span>
+        </label>
+
+        <p class="album__pozn">
+          Naraz môžete vybrať aj viac súborov. Kým sa nahrávajú,
+          nechajte prosím túto stránku otvorenú.
+        </p>
+
+        <ul class="album__zoznam" id="zoznam"></ul>
+
+        <div class="album__hlaska" id="hlaska" role="status" hidden></div>
+
+        <button type="button" class="btn btn--obrys album__znova" id="znova" hidden>
+          <span>Pridať ďalšie</span>
+        </button>
+      </div>
+    </section>
+
+    <p class="album__sukromie">
+      Fotky vidíme iba my dvaja — ostatní hostia sa k nim nedostanú
+      a nikto ich nemôže zmazať.
+    </p>
+
+  </div>
+</main>
+
+<footer class="pata">
+  <div class="obal">
+    <p class="pata__monogram">Miška &amp; Kubo</p>
+    <p class="pata__datum">10 · 09 · 2027</p>
+    <p class="pata__pozn">
+      Ďakujeme.
+      <svg class="srdce srdce--pata" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21S1.5 13.7 1.5 7.2A5.7 5.7 0 0 1 12 4.1 5.7 5.7 0 0 1 22.5 7.2C22.5 13.7 12 21 12 21Z"/></svg>
+    </p>
+
+    <!-- Podpis autora — len v ukážkovej verzii; v ostrej ho zmažte. -->
+    <p class="pata__autor">
+      Ukážkový projekt · návrh a vývoj
+      <a href="https://fuxastudio.cz" target="_blank" rel="noopener">FuxaStudio</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Mobilné menu v navigácii (na tejto stránke nebeží main.js) -->
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var hamburger = document.getElementById('hamburger');
+  var odkazy = document.getElementById('navOdkazy');
+  if (!nav || !hamburger || !odkazy) return;
+
+  function zavriMenu() {
+    odkazy.removeAttribute('data-otvorene');
+    nav.removeAttribute('data-menu');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', function () {
+    if (odkazy.getAttribute('data-otvorene') === 'true') {
+      zavriMenu();
+    } else {
+      odkazy.setAttribute('data-otvorene', 'true');
+      nav.setAttribute('data-menu', 'true');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+
+  odkazy.addEventListener('click', function (e) {
+    if (e.target.closest('a')) zavriMenu();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') zavriMenu();
+  });
+})();
+</script>
+
+<!-- js/config.js je načítané už v hlavičke (kvôli bráne). -->
+<script src="js/album.js"></script>
+
+</body>
+</html>

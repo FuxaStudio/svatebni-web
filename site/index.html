@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="sk" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miška &amp; Kubo — 10. 9. 2027</title>
+<meta name="description" content="Berieme sa! 10. septembra 2027 v Bratislave. Všetko dôležité o našom svadobnom dni — kedy, kde, ako sa dostať a potvrdenie účasti.">
+<meta name="theme-color" content="#96572D">
+
+<!-- Adresa aj obrázok musia byť v og: značkách celé — Facebook, WhatsApp
+     ani Messenger si relatívnu cestu nedoplnia a náhľad by zostal prázdny.
+     Je to adresa TEJTO stránky, nie portfólia autora. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fuxastudio.github.io/svatebni-web/">
+<meta property="og:title" content="Miška &amp; Kubo — berieme sa 10. 9. 2027">
+<meta property="og:description" content="Myslíme to spolu vážne, len si to zároveň užívame. Všetko o našom svadobnom dni.">
+<meta property="og:image" content="https://fuxastudio.github.io/svatebni-web/img/sala-hero-sm.jpg">
+<meta property="og:locale" content="sk_SK">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='16' text-anchor='middle' font-size='26' fill='%2396572D'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+
+<link rel="preload" href="fonts/greatvibes-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Hero fotku neprednačítavame: prehliadač si zo srcset vyberie inú veľkosť
+     než by vybral preload a stiahol by ju dvakrát. Stačí fetchpriority na <img>. -->
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sekcie.css">
+<link rel="stylesheet" href="css/brana.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+
+<script>document.documentElement.classList.remove('no-js');</script>
+
+<!-- Bez JavaScriptu sa heslo nedá overiť — v tom prípade ukážeme len bránu
+     s vysvetlením a obsah stránky zostane skrytý. -->
+<noscript><style>
+  .brana { display: flex !important; }
+  body > *:not(.brana) { visibility: hidden !important; }
+  .brana__forma { display: none; }
+  .brana__nojs  { display: block; }
+</style></noscript>
+
+<!-- Nastavenie a brána sa načítavajú už tu v hlavičke, aby stránka pri
+     zamknutí ani na okamih neprebliskla. Ostatné skripty sú na konci tela. -->
+<script src="js/config.js"></script>
+<script src="js/brana.js"></script>
+</head>
+
+<body>
+
+<!-- ==========================================================
+     BRÁNA — stránka je len pre pozvaných, otvorí ju heslo.
+     Heslo aj vetu pod tlačidlom meníte v js/config.js (sekcia 0).
+     ========================================================== -->
+<div class="brana" id="brana" role="dialog" aria-modal="true" aria-labelledby="branaTitul">
+  <div class="brana__obsah">
+    <p class="nadtitul brana__nadtitul">10 · 09 · 2027</p>
+    <h1 class="brana__titul script" id="branaTitul">Miška &amp; Kubo</h1>
+
+    <div class="brana__ozdoba" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 24 24" width="13" height="13" focusable="false"><path fill="currentColor" d="M12 21s-7.5-4.7-9.3-9.2C1.2 8.3 3.2 5 6.4 5 8.3 5 9.9 6 12 8.3 14.1 6 15.7 5 17.6 5c3.2 0 5.2 3.3 3.7 6.8C19.5 16.3 12 21 12 21z"/></svg>
+      <span></span>
+    </div>
+
+    <p class="brana__text">Táto stránka je len pre našich hostí.<br>Vstúpite na ňu heslom.</p>
+
+    <form class="brana__forma" id="branaForma" novalidate>
+      <label class="brana__label" for="branaHeslo">Heslo</label>
+      <input class="brana__vstup" id="branaHeslo" name="heslo" type="text"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             aria-describedby="branaPomocka">
+      <p class="brana__chyba" id="branaChyba" role="alert" hidden></p>
+      <button class="btn brana__btn" type="submit"><span>Vstúpiť</span></button>
+      <p class="brana__pomocka" id="branaPomocka"></p>
+    </form>
+
+    <p class="brana__nojs">
+      Na vstup je potrebný zapnutý JavaScript. Zapnite ho, prosím,
+      v nastaveniach prehliadača a stránku načítajte znova.
+    </p>
+  </div>
+</div>
+
+<!-- ==========================================================
+     NAVIGÁCIA
+     ========================================================== -->
+<nav class="nav" id="nav">
+  <a class="nav__monogram" href="#hero" aria-label="Miška a Kubo — na začiatok">M &amp; K</a>
+
+  <ul class="nav__odkazy" id="navOdkazy">
+    <li><a class="nav__odkaz" href="#kedy-a-kde">Kedy a kde</a></li>
+    <li><a class="nav__odkaz" href="#doprava">Doprava</a></li>
+    <li><a class="nav__odkaz" href="#dobre-vediet">Dobré vedieť</a></li>
+    <li><a class="nav__odkaz" href="#harmonogram">Harmonogram</a></li>
+    <li><a class="nav__odkaz" href="#kontakt">Kontakt</a></li>
+    <!-- CTA len pre otvorené mobilné menu; desktop má samostatné tlačidlo nižšie -->
+    <li class="nav__cta"><a class="nav__rsvp nav__rsvp--vmenu" href="rsvp.html">Potvrdiť účasť</a></li>
+  </ul>
+
+  <a class="nav__rsvp" href="rsvp.html">Potvrdiť účasť</a>
+
+  <button class="nav__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navOdkazy">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+
+<!-- ==========================================================
+     HERO
+     ========================================================== -->
+<header class="hero" id="hero">
+  <div class="hero__media">
+    <img src="img/sala-hero.jpg"
+         srcset="img/sala-hero-sm.jpg 900w, img/sala-hero.jpg 1537w"
+         sizes="100vw"
+         alt="Svadobná sála — tehlové steny, svetelné reťaze a terakotová výzdoba" fetchpriority="high">
+  </div>
+
+  <div class="hero__obsah">
+    <p class="hero__nadtitul">Bratislava · Slovensko</p>
+
+    <h1 class="hero__mena">Miška<span class="hero__amp">&amp;</span>Kubo</h1>
+
+    <p class="hero__berieme">berieme sa</p>
+    <p class="hero__datum">10 · 09 · 2027</p>
+
+    <p class="hero__tagline">Myslíme to spolu vážne,<br>len si to zároveň užívame.</p>
+  </div>
+
+  <svg class="hero__vlna" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0,110 L0,44 C240,96 480,110 720,110 C960,110 1200,96 1440,44 L1440,110 Z"></path>
+  </svg>
+</header>
+
+<!-- ==========================================================
+     ÚVOD
+     ========================================================== -->
+<section class="sekcia" id="uvod">
+  <div class="obal">
+
+    <div class="predel" data-odhal aria-hidden="true">
+      <svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M30 38 C30 26 30 14 30 4"/>
+        <path d="M30 30 C22 30 16 25 14 18 C22 18 28 22 30 30 Z" fill="currentColor" fill-opacity=".14"/>
+        <path d="M30 30 C38 30 44 25 46 18 C38 18 32 22 30 30 Z" fill="currentColor" fill-opacity=".14"/>
+        <path d="M30 19 C24 19 19 15 17 9 C24 9 29 12 30 19 Z" fill="currentColor" fill-opacity=".14"/>
+        <path d="M30 19 C36 19 41 15 43 9 C36 9 31 12 30 19 Z" fill="currentColor" fill-opacity=".14"/>
+        <circle cx="30" cy="4" r="2.2" fill="currentColor" fill-opacity=".3"/>
+      </svg>
+    </div>
+
+    <div class="uvod__mriezka">
+      <div class="uvod__text" data-odhal>
+        <p class="nadtitul">Vitajte</p>
+
+        <p class="uvod__veta">Presne tak to máme aj s touto svadbou.</p>
+
+        <p>Po rokoch spoločných ciest, jedného sťahovania a mnohých talianskych večerí sme sa rozhodli, že si to konečne povieme nahlas. <strong>10. septembra 2027</strong> v Bratislave — a najradšej by sme si to užili spolu s vami.</p>
+
+        <p>Na tejto stránke nájdete všetko podstatné: kedy a kde, ako sa tam dostanete, čo si obliecť a kde nám potvrdíte účasť.</p>
+      </div>
+
+      <figure class="uvod__foto ramik ramik--oblik" data-odhal style="--oneskorenie:150ms;">
+        <!-- UKÁŽKOVÁ VERZIA: fotka páru je voľná (CC0, Brooke Cagle / Unsplash),
+             nie sú to Miška a Kubo. V ostrej verzii sem patrí ich vlastná. -->
+        <img src="img/par.jpg" width="900" height="1153" loading="lazy"
+             alt="Svadobný pár v objatí pri západe slnka">
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================
+     KEDY A KDE
+     ========================================================== -->
+<section class="sekcia sekcia--tmavsia" id="kedy-a-kde">
+  <div class="obal">
+
+    <div class="stred" data-odhal>
+      <p class="nadtitul">Piatok 10. septembra 2027</p>
+      <h2 class="titul">Kedy a kde</h2>
+      <p class="perex">Obrad aj hostina sú v centre Bratislavy, kúsok od seba. Medzi nimi je príjemná prechádzka — alebo krátka cesta autom.</p>
+    </div>
+
+    <div class="udalosti">
+
+      <!-- OBRAD -->
+      <article class="udalost" data-odhal>
+        <div class="udalost__ikona" aria-hidden="true">
+          <!-- Lucide Icons „church" (ISC) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 9h4"/>
+            <path d="M12 7v5"/>
+            <path d="M14 21v-3a2 2 0 0 0-4 0v3"/>
+            <path d="m18 9 3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9"/>
+            <path d="M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14"/>
+          </svg>
+        </div>
+
+        <p class="udalost__typ">Obrad</p>
+        <p class="udalost__cas">15:00</p>
+        <h3 class="udalost__nazov">Kaplnka<br>pod Vežou</h3>
+        <p class="udalost__adresa">Primaciálne námestie 3, Bratislava</p>
+
+        <hr class="udalost__cara">
+
+        <p class="udalost__pozn">
+          Obrad sa začína o 15:00. <strong>Prosíme Vás, aby ste prišli s dostatočným predstihom, ideálne najneskôr o 14:45,</strong> aby ste si spolu s nami mohli vychutnať každý moment nášho veľkého dňa už od jeho začiatku.
+        </p>
+
+        <a class="btn btn--obrys" href="#doprava" data-ciel-mapa="obrad"><span>Ako sa tam dostať</span></a>
+      </article>
+
+      <!-- HOSTINA -->
+      <article class="udalost" data-odhal style="--oneskorenie:140ms">
+        <div class="udalost__ikona" aria-hidden="true">
+          <!-- Lucide Icons „utensils" (ISC) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+            <path d="M7 2v20"/>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          </svg>
+        </div>
+
+        <p class="udalost__typ">Hostina</p>
+        <p class="udalost__cas">po obrade</p>
+        <h3 class="udalost__nazov">Stará<br>Manufaktúra</h3>
+        <p class="udalost__adresa">Kollárovo námestie 6, Bratislava</p>
+
+        <hr class="udalost__cara">
+
+        <p class="udalost__pozn">
+          Po obrade sa presunieme na svadobnú hostinu. Vybrať si môžete spôsob, ktorý Vám bude najviac vyhovovať — <strong>pešo je to 10 minút</strong>, autom pár minút.
+        </p>
+
+        <a class="btn btn--obrys" href="#doprava" data-ciel-mapa="hostina"><span>Ako sa tam dostať</span></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     DOPRAVA A MAPA
+     ========================================================== -->
+<section class="sekcia" id="doprava">
+  <div class="obal">
+
+    <div class="stred" data-odhal>
+      <p class="nadtitul">Ako sa tam dostanete</p>
+      <h2 class="titul">Doprava a parkovanie</h2>
+      <p class="perex">Prepnite si mapu podľa toho, kam práve smerujete. Ukážeme Vám miesto aj to, kde sa dá v okolí zaparkovať.</p>
+    </div>
+
+    <div class="doprava__sposoby">
+
+      <div class="sposob" data-odhal>
+        <div class="sposob__hlavicka">
+          <!-- Lucide Icons „car" (ISC) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/>
+            <path d="M9 17h6"/>
+            <circle cx="17" cy="17" r="2"/>
+          </svg>
+          <h3 class="sposob__nazov">Autom</h3>
+        </div>
+        <p>Parkovanie je možné v okolí miesta obradu aj hostiny — podrobnosti a odporúčané parkovacie miesta nájdete na mape nižšie. Ak sa Vám nebude chcieť šoférovať, taxi je vždy dobrá voľba.</p>
+      </div>
+
+      <div class="sposob" data-odhal style="--oneskorenie:140ms">
+        <div class="sposob__hlavicka">
+          <!-- Phosphor Icons „person-simple-walk" light (MIT) -->
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M152,78a30,30,0,1,0-30-30A30,30,0,0,0,152,78Zm0-48a18,18,0,1,1-18,18A18,18,0,0,1,152,30Zm62,114a6,6,0,0,1-6,6c-34.48,0-51.06-16.75-65.7-31.52-3.47-3.51-6.75-6.82-10.15-9.78L117,143.61l38.52,27.51A6,6,0,0,1,158,176v56a6,6,0,0,1-12,0V179.09l-33.92-24.23L77.5,234.39a6,6,0,0,1-11-4.78l55-126.61c-10.18-2.75-23.07,0-38.51,8.29a165.76,165.76,0,0,0-30.92,22,6,6,0,0,1-8.22-8.74,175.4,175.4,0,0,1,33.27-23.77c25.93-14,47.64-14.39,62.77-1.26,3.77,3.27,7.4,6.93,10.9,10.47,13.62,13.75,27.69,28,57.17,28A6,6,0,0,1,214,144Z"/>
+          </svg>
+          <h3 class="sposob__nazov">Pešo</h3>
+        </div>
+        <p>Hostina je vzdialená približne <strong>10 minút chôdze (770 m)</strong> od miesta obradu. Ak plánujete absolvovať cestu vo vysokých opätkoch, pokojne si pribaľte pohodlnejšie prezuvky — v darčekovej taške sa pre ne určite nájde miesto. :)</p>
+      </div>
+
+    </div>
+
+    <div class="stred" id="mapa-kotva">
+      <div class="doprava__prepinac" role="tablist" aria-label="Zvoľte cieľ na mape" data-odhal>
+        <button class="prep__btn" role="tab" id="tab-obrad" aria-selected="true" aria-controls="mapa" data-ciel="obrad">Na obrad</button>
+        <button class="prep__btn" role="tab" id="tab-hostina" aria-selected="false" aria-controls="mapa" data-ciel="hostina">Na hostinu</button>
+      </div>
+    </div>
+
+    <div class="mapa__ramik" data-odhal>
+      <div id="mapa" role="application" aria-label="Mapa miesta obradu a hostiny s parkovaním"></div>
+    </div>
+
+    <div class="mapa__legenda" data-odhal>
+      <span><i class="bodka bodka--miesto"></i> Miesto obradu / hostiny</span>
+      <span><i class="bodka bodka--parking"></i> Odporúčané parkovanie</span>
+    </div>
+
+    <p class="mapa__pozn" data-odhal>
+      <span aria-hidden="true">*</span> Vyznačené parkoviská sú spoplatnené — ak sa dá, príďte radšej taxíkom.
+    </p>
+
+  </div>
+</section>
+
+<!-- ==========================================================
+     DOBRÉ VEDIEŤ
+     ========================================================== -->
+<section class="sekcia sekcia--tmavsia" id="dobre-vediet">
+  <div class="obal obal--uzky">
+
+    <div class="stred" data-odhal>
+      <p class="nadtitul">Pár praktických vecí</p>
+      <h2 class="titul">Dobré vedieť</h2>
+    </div>
+
+    <div class="akordeon" data-odhal>
+
+      <!-- DRESS CODE -->
+      <div class="polozka">
+        <button class="polozka__tlacidlo" aria-expanded="true" id="ot-dress" aria-controls="odp-dress">
+          Dress code
+          <span class="polozka__znak" aria-hidden="true"></span>
+        </button>
+        <div class="polozka__obsah" id="odp-dress" role="region" aria-labelledby="ot-dress">
+          <div class="polozka__vnutro"><div>
+            <p>Na našej svadbe nie je určená žiadna farebná paleta. Príďte jednoducho elegantne a tak, aby ste sa cítili dobre.</p>
+            <p><strong>Páni</strong> — odporúčame spoločenské nohavice, košeľu a sako, prípadne oblek. Ľanové nohavice sú tiež vítané.</p>
+            <p><strong>Dámy</strong> — elegantné šaty, kostým alebo spoločenský overal budú skvelou voľbou. A jedna malá prosba na záver — bielu farbu, prosím, nechajme v tento deň neveste.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- KVETY A DARY -->
+      <div class="polozka">
+        <button class="polozka__tlacidlo" aria-expanded="false" id="ot-dary" aria-controls="odp-dary">
+          Kvety a dary
+          <span class="polozka__znak" aria-hidden="true"></span>
+        </button>
+        <div class="polozka__obsah" id="odp-dary" role="region" aria-labelledby="ot-dary">
+          <div class="polozka__vnutro"><div>
+            <p>Keďže ste pozvaní na našu svadbu, je dosť pravdepodobné, že nás už dobre poznáte. A viete aj to, že spoločnú domácnosť sme si už stihli zariadiť.</p>
+            <p>Ak by ste nás chceli obdarovať, najviac nás poteší príspevok na naše spoločné dobrodružstvá — <strong>svadobnú cestu do Toskánska, rekonštrukciu kúpeľne a všetko, čo nám život prinesie</strong>.</p>
+            <p>Ak patríte k tým, ktorí radi darujú niečo konkrétne, ozvite sa nám a nájdeme tip, ktorý by nás potešil.</p>
+            <p>Detaily a informácie ohľadom kvetinových darov vám s radosťou doplníme už čoskoro.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- FOTKY A VIDEÁ -->
+      <div class="polozka">
+        <button class="polozka__tlacidlo" aria-expanded="false" id="ot-foto" aria-controls="odp-foto">
+          Fotky a videá
+          <span class="polozka__znak" aria-hidden="true"></span>
+        </button>
+        <div class="polozka__obsah" id="odp-foto" role="region" aria-labelledby="ot-foto">
+          <div class="polozka__vnutro"><div>
+            <p>Na obrad a časť z hostiny bude s nami fotografka, ktorá zachytí tie najkrajšie okamihy.</p>
+            <p>Na stoloch nájdete <strong>QR kód</strong>, cez ktorý k nám môžete poslať svoje fotografie. Stačí ho naskenovať telefónom — nikam sa neprihlasujete a nič si nemusíte zakladať. Budeme radi, ak nám počas svadby (alebo aj po nej) pošlete svoje zábery. Vďaka nim si budeme môcť náš veľký deň pripomenúť aj z vašich pohľadov — a hotový album vám potom radi pošleme.</p>
+
+            <p>Profesionálneho kameramana mať nebudeme. Ak budete mať chuť, budeme vďační za krátke videá z najdôležitejších momentov, ako sú obrad, prvý tanec, krájanie torty či veselá zábava na parkete. (p.s. veríme, že ich zvládnete natočiť aj bez narúšania atmosféry)</p>
+            <p class="zvyraznene">Potom pokojne odložte telefóny a užite si tento deň spolu s nami. Veríme, že tie najkrajšie spomienky vznikajú vtedy, keď ich prežívame naplno.</p>
+
+            <!-- Odkaz aj QR kód sa doplnia samy z js/config.js (albumEndpoint).
+                 Kým je adresa prázdna, zostáva tu ukážkový kód a štítok
+                 „Pripravujeme". -->
+            <div class="qr-riadok" id="albumQr">
+              <div class="qr-riadok__text">
+                <a class="odkaz-priprava" href="#" data-priprava data-album-odkaz aria-disabled="true" title="Pripravujeme">Pridať fotky do albumu ↗</a>
+                <p class="qr__popis" data-album-popis>Naskenujte kód telefónom — alebo kliknite na odkaz.</p>
+              </div>
+              <div class="qr__ramik" data-album-ramik>
+                <svg class="qr__kod" viewBox="-1 -1 23 23" role="img" aria-label="QR kód na online album (pripravujeme)">
+                  <rect x="-1" y="-1" width="23" height="23" fill="#fff"/>
+                  <g fill="currentColor">
+                    <!-- vyhľadávacie štvorce (rohy) -->
+                    <path d="M0 0h7v7h-7z M1 1v5h5v-5z M2 2h3v3h-3z"/>
+                    <path d="M14 0h7v7h-7z M15 1v5h5v-5z M16 2h3v3h-3z"/>
+                    <path d="M0 14h7v7h-7z M1 15v5h5v-5z M2 16h3v3h-3z"/>
+                    <!-- časovacie stopy -->
+                    <path d="M8 6h1v1h-1z M10 6h1v1h-1z M12 6h1v1h-1z M6 8h1v1h-1z M6 10h1v1h-1z M6 12h1v1h-1z"/>
+                    <!-- dátové moduly (dekoratívne) -->
+                    <path d="M9 1h1v1h-1z M11 2h1v1h-1z M8 3h1v1h-1z M12 4h1v1h-1z M10 5h1v1h-1z
+                             M1 9h1v1h-1z M3 8h1v1h-1z M5 10h1v1h-1z M2 12h1v1h-1z M4 13h1v1h-1z
+                             M8 8h1v1h-1z M10 9h1v1h-1z M12 8h1v1h-1z M9 11h1v1h-1z M11 12h1v1h-1z M13 10h1v1h-1z
+                             M8 13h1v1h-1z M14 8h1v1h-1z M16 9h1v1h-1z M18 8h1v1h-1z M20 10h1v1h-1z M15 11h1v1h-1z M17 13h1v1h-1z M19 12h1v1h-1z
+                             M9 15h1v1h-1z M11 16h1v1h-1z M13 15h1v1h-1z M8 17h1v1h-1z M10 18h1v1h-1z M12 19h1v1h-1z M9 20h1v1h-1z
+                             M14 15h1v1h-1z M16 16h1v1h-1z M18 15h1v1h-1z M20 17h1v1h-1z M15 18h1v1h-1z M17 19h1v1h-1z M19 20h1v1h-1z M14 20h1v1h-1z M20 14h1v1h-1z"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- MENU A PRÍPITOK — zbalené, hosť si ho rozklikne sám -->
+      <div class="polozka">
+        <button class="polozka__tlacidlo" aria-expanded="false" id="ot-menu" aria-controls="odp-menu">
+          Menu a prípitok
+          <span class="polozka__znak" aria-hidden="true"></span>
+        </button>
+        <div class="polozka__obsah" id="odp-menu" role="region" aria-labelledby="ot-menu">
+          <div class="polozka__vnutro"><div>
+            <p>Aby si každý prišiel na svoje, pripravili sme pre Vás <strong>dve varianty svadobného menu</strong>. Vo formulári si, prosím, vyberte tú, ktorú by ste si radi dali, a zároveň nám dajte vedieť, či uprednostňujete alkoholický alebo nealkoholický prípitok. Ak máte potravinové alergie alebo špeciálne stravovacie požiadavky, budeme radi, ak nám ich tam tiež uvediete.</p>
+
+            <!-- Karty menu vloží main.js z poľa `menu` v config.js — tak sa
+                 zloženie píše na jednom mieste a zhoduje sa s formulárom. -->
+            <div class="menu-karty" id="menuKarty"></div>
+
+            <!-- Tlačidlo na formulár aj priamo pri menu — nech ho nikto neprehliadne. -->
+            <p class="stred"><a class="btn" href="rsvp.html"><span>Vyplniť formulár</span></a></p>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     HARMONOGRAM
+     ========================================================== -->
+<section class="sekcia" id="harmonogram">
+  <div class="obal obal--uzky">
+
+    <div class="stred" data-odhal>
+      <p class="nadtitul">Priebeh dňa</p>
+      <h2 class="titul">Harmonogram</h2>
+      <p class="perex">Aby ste vedeli, čo Vás kedy čaká. To najdôležitejšie hneď na začiatok — <strong>o 14:45 už v kaplnke</strong>.</p>
+    </div>
+
+    <!-- Časovú os sem vloží main.js z poľa `harmonogram` v config.js.
+         Veta nižšie je záložná — uvidí ju len ten, kto má vypnutý
+         JavaScript. Nemazať. -->
+    <div id="harmonogramOsa" data-odhal>
+      <div class="harmonogram__cakanie">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="19"/>
+          <path d="M24 12v12l8 5"/>
+        </svg>
+        <p class="veta">Ešte na ňom pracujeme.</p>
+        <p>Presný priebeh dňa — gratulácie, hostinu, prvý tanec aj tortu — doplníme, len čo bude všetko na svojom mieste. Zatiaľ stačí vedieť to hlavné: <strong>o 14:45 už v kaplnke</strong>.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================
+     RSVP VÝZVA
+     ========================================================== -->
+<section class="vyzva" id="rsvp">
+  <svg class="vyzva__vlna vyzva__vlna--hore" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0,0 L1440,0 C1200,52 960,66 720,66 C480,66 240,52 0,0 Z"></path>
+  </svg>
+  <div class="obal obal--uzky">
+    <p class="nadtitul" data-odhal>Potvrdenie účasti</p>
+
+    <h2 class="vyzva__titul" data-odhal>Prídete?</h2>
+
+    <p class="vyzva__text" data-odhal>
+      Budeme veľmi radi, ak nám dáte vedieť, či to k nám stihnete. Vo formulári môžete naraz potvrdiť <strong>aj celú rodinu či pár</strong> — nemusí ho vypĺňať každý zvlášť.
+    </p>
+
+    <!-- Text je v jednom <span>: .vyzva__prosba je inline-flex s medzerou
+         medzi prvkami, inak by okolo dátumu vznikli diery. -->
+    <p class="vyzva__prosba" data-odhal>
+      <span>Prosíme, vyplňte nám ho <strong>do 10. augusta 2027</strong>.</span>
+    </p>
+
+    <p data-odhal>
+      <a class="btn" href="rsvp.html"><span>Vyplniť formulár</span></a>
+    </p>
+  </div>
+
+  <svg class="vyzva__vlna vyzva__vlna--dole" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0,110 L1440,110 C1200,58 960,44 720,44 C480,44 240,58 0,110 Z"></path>
+  </svg>
+</section>
+
+<!-- ==========================================================
+     KONTAKT
+     ========================================================== -->
+<section class="sekcia" id="kontakt">
+  <div class="obal">
+
+    <div class="stred" data-odhal>
+      <p class="nadtitul">Ak máte otázku</p>
+      <h2 class="titul">Ozvite sa nám</h2>
+      <p class="perex">Ak Vám tu niečo chýba alebo nie je jasné, pokojne nám napíšte — máte na nás kontakt a radi Vám poradíme.</p>
+    </div>
+
+    <div class="kontakt__karty">
+
+      <!-- Číslo (prípadne dve — na obrad a na hostinu) doplníme tesne
+           pred svadbou. Dovtedy karta ostáva bez čísla. -->
+      <div class="kontakt__karta kontakt__karta--zvyraznena" data-odhal>
+        <p class="kontakt__stitok">Núdzový kontakt</p>
+        <h3>V deň svadby</h3>
+        <p>V deň D budeme mať plné ruky práce, preto nám v prípade núdze volajte radšej na tento kontakt.</p>
+        <p class="kontakt__meno">Zuzana, svedkyňa</p>
+        <!-- UKÁŽKOVÁ VERZIA: číslo je vymyslené. Predvoľba 0900 je na Slovensku
+             audiotexová, nie mobilná — nepatrí teda žiadnemu človeku. -->
+        <p class="cislo"><a href="tel:+421900123456">+421 900 123 456</a></p>
+      </div>
+
+    </div>
+
+    <!-- Záverečná poznámka pre hostí — úplný záver stránky pred pätou. -->
+    <div class="stred zaver" data-odhal>
+      <p class="perex">
+        Odporúčame vám pozrieť si tento web ešte raz krátko pred svadbou, aby ste mali
+        všetky informácie čerstvo v pamäti. Niektoré informácie budeme priebežne dopĺňať.
+        Web bude zároveň dostupný aj počas svadobného dňa.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==========================================================
+     PÄTA
+     ========================================================== -->
+<footer class="pata">
+  <svg class="pata__vlna" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0,0 L0,66 C240,14 480,0 720,0 C960,0 1200,14 1440,66 L1440,0 Z"></path>
+  </svg>
+  <div class="obal">
+    <p class="pata__monogram">Miška &amp; Kubo</p>
+    <p class="pata__datum">10 · 09 · 2027</p>
+
+    <p class="pata__pozn">
+      Tešíme sa na Vás.
+      <svg class="srdce srdce--pata" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21S1.5 13.7 1.5 7.2A5.7 5.7 0 0 1 12 4.1 5.7 5.7 0 0 1 22.5 7.2C22.5 13.7 12 21 12 21Z"/></svg>
+    </p>
+
+    <!-- Podpis autora — len v ukážkovej verzii; v ostrej ho zmažte. -->
+    <p class="pata__autor">
+      Ukážkový projekt · návrh a vývoj
+      <a href="https://fuxastudio.cz" target="_blank" rel="noopener">FuxaStudio</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ==========================================================
+     PLÁVAJÚCE CTA — mobil, vľavo dole
+     Nábeh rieši JS (trieda .plavak--vidno), aby cez hero neprekrývalo mená.
+     ========================================================== -->
+<a class="plavak" id="plavak" href="rsvp.html">Potvrdiť účasť</a>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/Leaflet.GoogleMutant.js"></script>
+<!-- Vykresľuje QR kód na album priamo v prehliadači, aby vždy sedel
+     s adresou v config.js. Knižnica qrcode-generator (MIT). -->
+<script src="vendor/qr.js"></script>
+<!-- js/config.js je načítané už v hlavičke (kvôli bráne). -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+# ============================================================
+#  Nasazení ukázky na GitHub Pages
+#
+#  Web leží v podsložce site/, ne v kořeni repozitáře — proto se
+#  nasazuje tímhle workflow a ne volbou „Deploy from a branch“.
+#  Ta by hledala index.html v kořeni a vrátila 404.
+#
+#  JEDNORÁZOVÉ NASTAVENÍ (jinak se nic nenasadí):
+#    Settings → Pages → Build and deployment → Source: GitHub Actions
+#
+#  Potom se web přenasadí sám při každém pushi do main.
+# ============================================================
+
+name: Nasazení na GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Umožní spustit nasazení i ručně z záložky Actions.
+  workflow_dispatch:
+
+# Oprávnění, která potřebuje deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Běží vždy jen jedno nasazení; rozdělaná starší se zruší.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  nasadit:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.nasazeni.outputs.page_url }}
+
+    steps:
+      - name: Stáhnout repozitář
+        uses: actions/checkout@v4
+
+      - name: Připravit Pages
+        uses: actions/configure-pages@v5
+
+      - name: Zabalit složku site/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Nasadit
+        id: nasazeni
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,41 @@
+# ============================================================
+#  Co se NIKDY nesmí dostat do veřejného repozitáře
+# ============================================================
+
+# Podklady od klienta — zadání, korektury, screenshot e-mailu,
+# tištěné oznámení. Patří klientovi, ne na GitHub.
+info/
+
+# Zdrojové fotky pro nastroje/obrazky.py. Blokujeme je paušálně, aby se
+# do veřejného repozitáře omylem nedostala fotka skutečných lidí.
+nastroje/*.png
+nastroje/*.jpg
+nastroje/*.jpeg
+
+# Výjimka: tahle je volná (CC0) a skript ji potřebuje, aby šlo obrázky
+# vygenerovat z čistého klonu. Když ji nahradíte vlastní fotkou páru,
+# tenhle řádek smažte — jinak ji commitnete taky.
+!nastroje/par-zdroj.jpg
+
+# Soubory s ostrými adresami Apps Scriptů a API klíči, pokud si
+# je někdy odložíte stranou.
+*.local.js
+*.local.json
+.env
+.env.*
+
+# ============================================================
+#  Nástroje a systém
+# ============================================================
+
+.playwright-mcp/
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.pyc
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
